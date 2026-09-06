@@ -100,11 +100,13 @@
   .brand{display:flex;align-items:center;gap:.8rem;min-width:0;flex:0 0 auto;text-decoration:none}
   .brand a{display:inline-flex;align-items:center;line-height:0}
   .brand img{width:auto;object-fit:contain;transition:filter .35s}
+  .brand .chc-logo{height:34px}
   .brand .polyu-logo{height:30px}
   .brand .faculty-logo{height:30px}
   .brand .divider{width:1px;height:24px;background:currentColor;opacity:.3}
   header.site:not(.solid) .brand img{filter:brightness(0) invert(1) drop-shadow(0 1px 4px rgba(0,0,0,.35))}
-  nav.top{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.1rem;overflow:hidden}
+  nav.top{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:.1rem;margin-left:clamp(1rem,2vw,2.5rem);overflow:hidden}
+  nav.top a{flex:0 0 auto}
   nav.top a{text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.82;padding:.45rem .6rem;border-radius:0;white-space:nowrap;transition:opacity .2s,background .2s}
   nav.top a:hover{opacity:1}
   nav.top a.current{opacity:1;background:rgba(156,43,43,.12);color:var(--seal)}
@@ -140,11 +142,17 @@
     nav.top{display:none}
     .menu-toggle{display:inline-flex}
   }
-  .nav-compact nav.top{display:none}
-  .nav-compact .menu-toggle{display:inline-flex}
+  @media (min-width:1181px){
+    .nav-compact nav.top{display:flex;gap:0;margin-left:.5rem}
+    .nav-compact nav.top a{font-size:.68rem;letter-spacing:0;padding:.35rem .3rem}
+    .nav-compact .menu-toggle{display:none}
+  }
   @media (max-width:700px){
-    header.site .bar{gap:.75rem}
-    .brand{flex:1 1 auto;overflow:hidden;gap:.55rem}
+    header.site .bar{gap:.5rem;flex-wrap:wrap;height:auto;padding-top:.65rem;padding-bottom:.5rem}
+    .brand{flex:1 0 100%;gap:.7rem}
+    .brand a{flex:1 1 0;min-width:0;justify-content:center}
+    .brand img{max-width:100%}
+    .brand .chc-logo,.brand .polyu-logo,.brand .faculty-logo{height:auto;max-height:34px}
     .float-actions{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom))}
     .nav-cta,.top-cta{width:calc(62px * var(--font-scale, 1));height:calc(62px * var(--font-scale, 1));min-height:calc(62px * var(--font-scale, 1));font-size:.76rem}
     .brand .en-logo,.brand .divider{display:none}
@@ -515,21 +523,32 @@
   .lang-zh footer.site h4{letter-spacing:.14em}
   footer.site a{color:var(--dark-text);text-decoration:none}
   footer.site a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .foot-brand{min-width:0}
   .foot-brand p{max-width:44ch;font-size:.92rem;line-height:1.75}
-  .foot-logos{display:flex;gap:1rem;align-items:center;margin-bottom:1.4rem;width:fit-content}
+  .foot-logos{display:flex;gap:clamp(.65rem,1.2vw,1rem);align-items:center;margin-bottom:1.4rem;width:fit-content;max-width:100%}
   .foot-logos a{display:inline-flex;align-items:center;line-height:0}
-  .foot-logos img{width:auto;object-fit:contain}
+  .foot-logos img{width:auto;height:28px;max-width:160px;object-fit:contain}
   .foot-logos img{filter:brightness(0) invert(1);opacity:.92}
-  .foot-logos .polyu-logo{height:26px}
-  .foot-logos .faculty-logo{height:26px}
-  .foot-logos .divider{width:1px;height:22px;background:rgba(233,225,204,.45)}
+  .foot-logos .chc-logo{height:28px;max-width:112px}
+  .foot-logos .polyu-logo{height:28px;max-width:150px}
+  .foot-logos .faculty-logo{height:28px;max-width:150px}
+  .foot-logos a{min-width:0;flex:0 0 auto}
+  .foot-logos .divider{width:1px;height:24px;background:rgba(233,225,204,.45);flex:0 0 1px}
   .foot-contributions{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--dark-line)}
   .foot-contributions h4{margin-bottom:.85rem}
   .foot-contribution-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem}
   .foot-contribution-group h5{margin:0 0 .35rem;color:#c8a04b;font-family:"Inter Tight","Noto Sans TC",sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
   .lang-zh .foot-contribution-group h5{font-family:"Noto Sans TC",sans-serif;letter-spacing:.1em}
   .foot-contribution-group ul{display:grid;gap:.18rem;list-style:none;margin:0;padding:0;color:var(--dark-text);font-size:.88rem;line-height:1.5}
-  @media (max-width:520px){.foot-contribution-groups{grid-template-columns:1fr}}
+  @media (max-width:520px){
+    .foot-contribution-groups{grid-template-columns:1fr}
+    .foot-logos{gap:.3rem}
+    .foot-logos img,.foot-logos .chc-logo,.foot-logos .polyu-logo,.foot-logos .faculty-logo{height:22px}
+    .foot-logos .chc-logo{max-width:100px}
+    .foot-logos .polyu-logo{max-width:120px}
+    .foot-logos .faculty-logo{max-width:120px}
+    .foot-logos .divider{height:18px}
+  }
   .foot-links{list-style:none;padding:0;margin:0;display:grid;gap:.75rem;font-size:.92rem}
   .social-links{display:flex;align-items:center;gap:.65rem;margin-top:1.2rem}
   .social-links a{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--dark-line);color:var(--dark-text);transition:color .2s,border-color .2s,background .2s}
@@ -599,6 +618,10 @@
       <span class="divider"></span>
       <a href="https://www.polyu.edu.hk/fh/?sc_lang=tc" data-href-en="https://www.polyu.edu.hk/fh/" data-href-zh="https://www.polyu.edu.hk/fh/?sc_lang=tc" target="_blank" rel="noopener noreferrer" aria-label="Faculty of Humanities website">
         <img class="faculty-logo" src="assets/faculty-humanities-logo-hd-transparent.png" alt="Faculty of Humanities, The Hong Kong Polytechnic University" />
+      </a>
+      <span class="divider" aria-hidden="true"></span>
+      <a href="https://www.polyu.edu.hk/chc/" target="_blank" rel="noopener noreferrer" aria-label="Department of Chinese History and Culture website">
+        <img class="chc-logo" src="assets/chc-logo-hd-transparent.png" alt="中國歷史及文化學系 / Department of Chinese History and Culture" width="510" height="150" />
       </a>
     </div>
     <nav class="top" aria-label="Primary" id="primaryNav"></nav>
@@ -1462,6 +1485,10 @@
           <a href="https://www.polyu.edu.hk/fh/?sc_lang=tc" data-href-en="https://www.polyu.edu.hk/fh/" data-href-zh="https://www.polyu.edu.hk/fh/?sc_lang=tc" target="_blank" rel="noopener noreferrer" aria-label="Faculty of Humanities website">
             <img class="faculty-logo" src="assets/faculty-humanities-logo-hd-transparent.png" alt="Faculty of Humanities, PolyU" />
           </a>
+          <span class="divider" aria-hidden="true"></span>
+          <a href="https://www.polyu.edu.hk/chc/" target="_blank" rel="noopener noreferrer" aria-label="Department of Chinese History and Culture website">
+            <img class="chc-logo" src="assets/chc-logo-hd-transparent.png" alt="中國歷史及文化學系 / Department of Chinese History and Culture" width="510" height="150" />
+          </a>
         </div>
         <p><span class="en-only">PolyU AI × Digital Humanities Awards 2026 · AI &amp; Classics</span><span class="zh-only">理大人工智能 × 數位人文獎 2026 · 人工智能與經典</span></p>
         <div class="foot-contributions" aria-labelledby="footer-contributions-title">
@@ -1621,7 +1648,7 @@
     const navBox = nav.getBoundingClientRect();
     const available = Math.max(0, rightBox.left - brandBox.right - 32);
     const clipped = navBox.left < brandBox.right + 16 || navBox.right > rightBox.left - 16;
-    const tooWide = nav.scrollWidth > available;
+    const tooWide = nav.scrollWidth > Math.min(available, nav.clientWidth) + 1;
     const outsideBar = navBox.left < barBox.left || navBox.right > barBox.right;
     if(tooWide || clipped || outsideBar) root.classList.add('nav-compact');
   }
