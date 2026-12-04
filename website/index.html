@@ -1573,7 +1573,7 @@
         </div>
       </div>
       <div>
-        <h4><span class="en-only">Enquiries</span><span class="zh-only">查詢</span></h4>
+        <h4 id="enquiries-title" data-nav-anchor><span class="en-only">Enquiries</span><span class="zh-only">查詢</span></h4>
         <ul class="foot-links">
           <li><span class="en-only">Organising Committee of the ‘Artificial Intelligence × Digital Humanities Award 2026’ at The Hong Kong Polytechnic University</span><span class="zh-only">香港理工大學「人工智能 × 數位人文獎2026」籌委會</span></li>
           <li><span class="en-only">Enquiry email:</span><span class="zh-only">查詢電郵：</span> <a href="mailto:polyu.ai.dh.awards@polyu.edu.hk">polyu.ai.dh.awards@polyu.edu.hk</a></li>
@@ -1617,7 +1617,7 @@
     { id: 'rules-title', en: 'Academic Integrity', zh: '學術誠信' },
     { id: 'ip-title', en: 'Intellectual Property', zh: '作品產權' },
     { id: 'training-title', en: 'Training', zh: '培訓' },
-    { id: 'contact-title', en: 'Enquiries', zh: '查詢' }
+    { id: 'enquiries-title', en: 'Enquiries', zh: '查詢' }
   ];
 
   function navLabelHTML(en, zh){
@@ -1766,17 +1766,23 @@
 
   /* ---------- SCROLLSPY ---------- */
   const navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.top a, .drawer nav a'));
+  function highlightNav(id){
+    navLinks.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('current', on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
   const spy = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
-      if(!en.isIntersecting) return;
-      var id = en.target.id;
-      navLinks.forEach(function(a){
-        var on = a.getAttribute('href') === '#' + id;
-        a.classList.toggle('current', on);
-        if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
-      });
+      if(en.isIntersecting) highlightNav(en.target.id);
     });
   }, {rootMargin:'-35% 0px -60% 0px'});
+  // The page can end before the enquiries heading reaches the scrollspy band.
+  const footerSpy = new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting) highlightNav('enquiries-title');
+  });
+  footerSpy.observe(document.querySelector('footer.site .foot-bottom'));
   Array.from(new Set(navLinks.map(function(a){
     const href = a.getAttribute('href') || '';
     return href.charAt(0) === '#' ? href.slice(1) : '';
