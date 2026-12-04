@@ -146,6 +146,9 @@
     .nav-compact nav.top{display:flex;gap:0;margin-left:.5rem}
     .nav-compact nav.top a{font-size:.68rem;letter-spacing:0;padding:.35rem .3rem}
     .nav-compact .menu-toggle{display:none}
+    .nav-in-drawer nav.top{display:none}
+    .nav-in-drawer .menu-toggle{display:inline-flex}
+    .nav-in-drawer .drawer-head{display:flex}
   }
   @media (max-width:700px){
     header.site .bar{gap:.5rem;flex-wrap:wrap;height:auto;padding-top:.65rem;padding-bottom:.5rem}
@@ -1609,7 +1612,7 @@
     { id: 'eligibility-title', en: 'Eligibility', zh: '參賽資格' },
     { id: 'theme-title', en: 'Theme', zh: '主題' },
     { id: 'formats-title', en: 'Project Requirements', zh: '作品要求' },
-    { id: 'submit-title', en: 'Project Requirements', zh: '作品要求' },
+    { id: 'submit-title', en: 'Submission Requirements', zh: '提交要求' },
     { id: 'judging-title', en: 'Judging', zh: '評審' },
     { id: 'assessment-title', en: 'Judging', zh: '評審' },
     { id: 'awards-title', en: 'Awards', zh: '獎項' },
@@ -1681,7 +1684,7 @@
   const fontScales = [90, 100, 115, 135, 150];
   let fontIndex = 1;
   function updateHeaderNavMode(){
-    root.classList.remove('nav-compact');
+    root.classList.remove('nav-compact', 'nav-in-drawer');
     const bar = document.querySelector('header.site .bar');
     const brand = document.querySelector('.brand');
     const nav = document.querySelector('nav.top');
@@ -1695,7 +1698,10 @@
     const clipped = navBox.left < brandBox.right + 16 || navBox.right > rightBox.left - 16;
     const tooWide = nav.scrollWidth > Math.min(available, nav.clientWidth) + 1;
     const outsideBar = navBox.left < barBox.left || navBox.right > barBox.right;
-    if(tooWide || clipped || outsideBar) root.classList.add('nav-compact');
+    if(tooWide || clipped || outsideBar){
+      root.classList.add('nav-compact');
+      if(nav.scrollWidth > nav.clientWidth + 1) root.classList.add('nav-in-drawer');
+    }
   }
   function setFontSize(index){
     index = Number(index);
