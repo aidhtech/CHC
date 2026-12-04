@@ -354,6 +354,8 @@
   .step ul{margin:0;padding:0;list-style:none;display:grid;gap:.7rem}
   .step ul li{font-size:.96rem;color:var(--ink);display:flex;gap:.8rem;align-items:baseline;max-width:75ch}
   .step ul li::before{content:"—";color:var(--bronze);flex:0 0 auto}
+  .step ul ul{margin:.5rem 0 0;padding-inline-start:.65rem;gap:.45rem}
+  .step ul ul li::before{content:"•"}
 
   .req-both{margin-top:clamp(2rem,5vw,3rem);background:var(--dark);color:var(--dark-text);padding:clamp(1.8rem,4vw,2.6rem);border-radius:2px}
   .req-both h4{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-weight:500;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#c8a04b;margin-bottom:1.1rem}
@@ -865,11 +867,18 @@
         </div>
         <div>
           <h3><span class="en-only">Submit Your Proposal &amp; Prototype</span><span class="zh-only">提交作品簡報及原型</span></h3>
-          <ul>
-            <li><span class="en-only">A completed submission form is required. When submitting the form, teams must attach an AI Use Statement, a Source Declaration, and a preliminary version / prototype.</span><span class="zh-only">須填妥提交表格；遞交表格時，須附上 AI 使用聲明、資料來源聲明及初步版本／原型。</span></li>
-            <li><span class="en-only">AI Use Statement: list the generative AI tools used, their purposes, and the scope of human revision, verification, and judgement.</span><span class="zh-only">AI 使用聲明：列明所使用的生成式 AI 工具及其用途，以及人手修改、驗證與判斷的範圍。</span></li>
-            <li><span class="en-only">Source Declaration: identify the sources or licensing status of all referenced texts, historical materials, translations, images, maps, datasets, and third-party models.</span><span class="zh-only">資料來源聲明：標明所有引用的文本、史料、譯本、圖像、地圖、資料集或第三方模型的來源或授權情況。</span></li>
-            <li><span class="en-only">Preliminary Version / Prototype: submit demonstrable preliminary work appropriate to the entry type. An early or unfinished version is acceptable, but a text-only description is not.</span><span class="zh-only">初步版本／原型：按作品類型提交可展示的初步成果。容許初步、未完成版本，但不接受純文字描述。</span></li>
+          <ul role="list">
+            <li><span class="en-only">Project presentation slide deck: The slide deck should articulate the research problem, briefly review relevant literature, explain the method of AI application, and present preliminary research findings or project progress.</span><span class="zh-only">提交作品簡報：須闡述問題、簡述相關學界研究、說明AI應用方法、展示初步研究成果/作品進展。</span></li>
+            <li>
+              <div>
+                <span class="en-only">A completed submission form is required. When submitting the form, teams must attach an AI Use Statement, a Source Declaration, and a preliminary version / prototype.</span><span class="zh-only">須填妥提交表格；遞交表格時，須附上 AI 使用聲明、資料來源聲明及初步版本／原型。</span>
+                <ul role="list">
+                  <li><span class="en-only">AI Use Statement: list the generative AI tools used, their purposes, and the scope of human revision, verification, and judgement.</span><span class="zh-only">AI 使用聲明：列明所使用的生成式 AI 工具及其用途，以及人手修改、驗證與判斷的範圍。</span></li>
+                  <li><span class="en-only">Source Declaration: identify the sources or licensing status of all referenced texts, historical materials, translations, images, maps, datasets, and third-party models.</span><span class="zh-only">資料來源聲明：標明所有引用的文本、史料、譯本、圖像、地圖、資料集或第三方模型的來源或授權情況。</span></li>
+                  <li><span class="en-only">Preliminary Version / Prototype: submit demonstrable preliminary work appropriate to the entry type. An early or unfinished version is acceptable, but a text-only description is not.</span><span class="zh-only">初步版本／原型：按作品類型提交可展示的初步成果。容許初步、未完成版本，但不接受純文字描述。</span></li>
+                </ul>
+              </div>
+            </li>
             <li>
               <div>
                 <span class="en-only">Examples of the AI Use Statement, Source Declaration, and preliminary version / prototype can be downloaded below:</span><span class="zh-only">AI 使用聲明、資料來源聲明及初步版本／原型範例的下載連結如下：</span>
